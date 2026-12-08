@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Las Canarias · Island-hopping route</title>
+<meta name="description" content="Car-free island-hopping route: Lanzarote, Fuerteventura, Gran Canaria, Tenerife.">
+<meta name="theme-color" content="#0e1b22">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#10181d;--mute:#5d6b72;--bg:#f6f3ee;--card:#fff;--line:#e7e1d8;--lava:#ff5a36;--sea:#0e8f8a;--night:#0e1b22;--ok:#1a9d5b;--r:18px;--sh:0 8px 30px rgba(16,24,29,.08)}
+@media(prefers-color-scheme:dark){:root{--ink:#eef2f3;--mute:#9aabb2;--bg:#0b1418;--card:#132128;--line:#22343c;--sh:0 8px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#0e1b22 center/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,34,.15) 0%,rgba(14,27,34,.35) 45%,rgba(14,27,34,.92) 100%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:980px;margin:0 auto;padding:28px 20px 34px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(42px,11vw,88px);line-height:.95;margin:14px 0 10px;font-weight:800}
+.hero p{max-width:560px;color:#dfe8ea;margin:0 0 18px;font-size:16px}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.route a{display:flex;align-items:center;gap:6px;text-decoration:none;background:#fff;color:#10181d;font-weight:600;padding:9px 14px;border-radius:99px;font-size:14px}
+.route span{opacity:.7}
+.prog{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:13px;color:#dfe8ea}
+.bar{flex:1;max-width:260px;height:6px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lava);transition:width .4s}
+/* nav */
+nav.top{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;color:var(--mute)}
+nav.top a.on{background:var(--night);color:#fff}
+@media(prefers-color-scheme:dark){nav.top a.on{background:#fff;color:#0e1b22}}
+main{max-width:980px;margin:0 auto;padding:0 14px 80px}
+/* island */
+.isl{padding-top:28px}
+.banner{position:relative;border-radius:26px;overflow:hidden;min-height:240px;display:flex;align-items:flex-end;background:#22343c center/cover;color:#fff;box-shadow:var(--sh)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
+.banner .t{position:relative;z-index:1;padding:20px}
+.banner .n{font-size:13px;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.banner h2{font-size:clamp(34px,8vw,54px);font-weight:800;line-height:1}
+.banner p{margin:6px 0 0;color:#e8eef0;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:500}
+.chip b{font-weight:700}
+.sec{margin-top:26px}
+.sec>h3{font-size:22px;margin-bottom:4px}
+.sec>.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+/* checklist */
+.todo{padding:6px 16px}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.todo label:last-child{border:0}
+.todo input{appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);margin:0;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+.todo input:checked{background:var(--ok);border-color:var(--ok)}
+.todo input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:checked+span{color:var(--mute);text-decoration:line-through}
+.todo small{display:block;color:var(--mute);font-size:12.5px;text-decoration:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fff1ec;color:#c2381b;margin-left:6px;vertical-align:1px}
+.pill.g{background:#e6f6ee;color:#127a45}.pill.b{background:#e8f3f6;color:#0b6b7a}
+@media(prefers-color-scheme:dark){.pill{background:#3a1f18;color:#ff9b82}.pill.g{background:#12301f;color:#6fd59f}.pill.b{background:#10303a;color:#7fd3df}}
+/* map */
+.mapw{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
+.map{height:340px;background:#cfe3e6}
+.mapw.full{position:fixed;inset:0;z-index:2000;border-radius:0}.mapw.full .map{height:100vh}
+.mapctl{position:absolute;z-index:500;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.mapctl button{pointer-events:auto;border:0;background:#fff;color:#10181d;font:600 13px Inter;padding:8px 12px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;min-height:36px}
+.mapctl button.off{opacity:.55}.mapctl .ex{margin-left:auto}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.leaflet-popup-content{margin:0;width:240px!important}.leaflet-popup-content-wrapper{border-radius:14px;overflow:hidden;padding:0}
+.pop img{width:100%;height:120px;object-fit:cover;display:block;background:#ddd}.pop div{padding:10px 12px;font:13px/1.4 Inter}.pop b{font:700 15px Outfit;display:block;margin-bottom:2px}.pop a{color:var(--sea);font-weight:600}
+/* carousel */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.pc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:700px){.pc{flex-basis:290px}}
+.pc .img{aspect-ratio:4/3;background:linear-gradient(135deg,#2b4651,#0e1b22) center/cover;position:relative}
+.pc .img .tag{position:absolute;left:10px;top:10px;background:rgba(14,27,34,.75);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.pc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h4{font:700 17px/1.2 Outfit;margin:0}
+.pc p{margin:0;color:var(--mute);font-size:13.5px;flex:1}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.pc .ft a{font-weight:600;color:var(--sea);text-decoration:none}
+/* tours */
+.tours{display:grid;gap:10px}@media(min-width:700px){.tours{grid-template-columns:1fr 1fr}}
+.tour{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tour .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tour h4{font:700 16px/1.25 Outfit;margin:0}
+.tour .pr{font:800 18px Outfit;white-space:nowrap}
+.tour p{margin:0;font-size:13.5px;color:var(--mute)}
+.tour .bw{display:flex;align-items:center;gap:8px;background:#f3eefc;color:#4b2a9a;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600}
+@media(prefers-color-scheme:dark){.tour .bw{background:#251c3d;color:#c9b6ff}}
+.tour .bw i{font-style:normal;font-weight:800}
+.tour .lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 13px;border-radius:99px;background:var(--night);color:#fff;min-height:38px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bwb{background:#6b3df0}
+@media(prefers-color-scheme:dark){.btn{background:#fff;color:#0e1b22}.btn.alt{background:transparent;color:var(--ink)}.btn.bwb{background:#8b66ff;color:#fff}}
+.best{outline:2px solid var(--lava)}
+.best .flag{align-self:flex-start;background:var(--lava);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px}
+/* rows */
+.rows{padding:4px 16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row b{display:block}.row small{color:var(--mute);font-size:13px}.row .v{text-align:right;font-weight:700;white-space:nowrap}.row .v small{display:block;font-weight:500}
+/* days */
+details.day{margin-bottom:10px;overflow:hidden}
+details.day>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px}
+details.day>summary::-webkit-details-marker{display:none}
+.dn{flex:none;width:44px;height:44px;border-radius:14px;background:var(--night);color:#fff;display:grid;place-items:center;font:800 15px Outfit;line-height:1;text-align:center}
+@media(prefers-color-scheme:dark){.dn{background:#fff;color:#0e1b22}}
+.dh{flex:1}.dh b{font:700 16px Outfit;display:block}.dh small{color:var(--mute);font-size:13px}
+.chev{transition:transform .2s;opacity:.5}details[open] .chev{transform:rotate(180deg)}
+.db{padding:0 16px 16px}
+.db>p{margin:0 0 10px;font-size:14px}
+.leg{border-left:3px solid var(--line);margin-left:8px;padding:0 0 14px 16px;position:relative}
+.leg::before{content:"";position:absolute;left:-8px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--lava);border:3px solid var(--card)}
+.leg:last-child{border-color:transparent}
+.leg .lh{display:flex;justify-content:space-between;gap:8px}.leg .lh b{font:700 15px Outfit}.leg .lh span{font-weight:700;font-size:13px;white-space:nowrap}
+.leg small{color:var(--mute);font-size:13px;display:block}
+.leg iframe{width:100%;height:200px;border:0;border-radius:12px;margin-top:8px;background:var(--line)}
+.done{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-top:4px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.foot{color:var(--mute);font-size:12.5px;margin-top:40px;text-align:center}
+.ferry{padding:10px 16px}.ferry table{width:100%;border-collapse:collapse;font-size:13.5px}.ferry td{padding:7px 4px;border-bottom:1px solid var(--line)}.ferry tr:last-child td{border:0}.ferry td:last-child{text-align:right;font-weight:700}
+.ferry .cheap td{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+ <div class="in">
+  <span class="kick">🌋 Car-free · work-friendly · Dec 2026</span>
+  <h1>Las Canarias</h1>
+  <p>Volcanoes, surf towns and Manrique architecture — four islands by ferry, no car. Stay longer wherever it clicks.</p>
+  <div class="route" id="route"></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 booked</span></div>
+ </div>
+</header>
+<nav class="top"><div class="in" id="nav"></div></nav>
+<main id="app"></main>
+<p class="foot">Prices checked 8 Dec 2026 (✔ = availability checked on the booking calendar for that date). Taxi fares marked ≈ are estimates from the official meter rate. Photos: Wikipedia/Wikimedia Commons. BookingWolf prices shown logged-in member rate vs Viator retail.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const BW='https://bookingwolf.com';
+const D=[
+{id:'lanzarote',name:'Lanzarote',days:'Days 1–6',img:'Timanfaya National Park',tag:'Fire mountains, black vineyards and César Manrique\'s lava-cave architecture.',
+ chips:[['Base','Arrecife 3 nights → Caleta de Famara 2'],['Vibe','volcanic, artsy, surf'],['Getting around','tours + taxi']],
+ center:[29.06,-13.62],zoom:10,
+ todo:[
+  ['lz-south','South Lanzarote Excursion · Fri 11','✔ Available · pickup Arrecife 8:30 · US$70','https://www.civitatis.com/en/arrecife/south-lanzarote-excursion/'],
+  ['lz-north','North Lanzarote Tour · Sat 12','✔ Available · pickup 8:20, back ~13:00 · US$75','https://www.civitatis.com/en/arrecife/excursion-north-lanzarote/'],
+  ['lz-famara','Famara accommodation · 13–15 Dec','Not booked yet — Calima surf house or similar',''],
+  ['lz-surf','Calima full-day surf lesson · Mon 14','✔ Available 11:30–16:00 · €70','https://calimasurf.com/school/surf-lessons'],
+  ['lz-ferry','Ferry Playa Blanca → Corralejo · Tue 15','✔ 25 sailings · cheapest Líneas Romero 12:45 €17','https://www.ferryhopper.com/en/booking/results?itinerary=QLY,QFU&dates=20261215']],
+ places:[
+  ['Timanfaya National Park','Timanfaya National Park',29.0056,-13.7529,'The 1730s eruption field — craters, lava seas and geysers made from ground heat. The island\'s must-see.','1.5 h','On south tour'],
+  ['Jameos del Agua','Jameos del Agua',29.1575,-13.4321,'Manrique turned a collapsed lava tube into a lagoon, white pool and concert hall. Best architecture in the Canaries.','1–1.5 h','On north tour'],
+  ['Cueva de los Verdes','Cueva de los Verdes',29.1605,-13.4394,'A kilometre underground through a 4,000-year-old lava tube — with a trick ending.','1 h','On north tour'],
+  ['El Golfo green lagoon','Charco de los Clicos',28.9765,-13.8277,'Emerald lagoon in a half-eaten crater next to a black-sand beach. Surreal colours.','30 min','On south tour'],
+  ['La Geria','La Geria',28.9693,-13.7149,'Vines grown in black ash pits behind stone crescents — taste the volcanic Malvasía.','1 h','On south tour'],
+  ['Fundación César Manrique','César Manrique Foundation',29.0021,-13.5475,'Manrique\'s own house built into five lava bubbles. The single best building on the island.','1.5 h','Sun, taxi'],
+  ['Teguise','Teguise',29.0593,-13.5601,'Old island capital; Sundays the whole town becomes a 400-stall market.','1.5 h','Sun 9–14'],
+  ['Caleta de Famara','Famara',29.1171,-13.5646,'Sandy-street surf village under 400 m cliffs. Independent crowd, huge beach, epic sunsets.','2 nights','Base'],
+  ['Charco de San Ginés','Arrecife',28.9605,-13.5460,'Arrecife\'s old fishing lagoon — the local, non-resort side of the island. Dinner here.','45 min','Arrival day'],
+  ['Castillo de San José (MIAC)','Castillo de San José',28.9710,-13.5332,'18th-c. fort turned modern-art museum by Manrique. Sunset from the roof.','1 h','11:00–18:00 · €5.40'],
+  ['La Graciosa','La Graciosa',29.2310,-13.5040,'Car-free island with sand roads and empty beaches — easy day trip from the north.','Day trip','Optional'],
+  ['Mirador del Río','Mirador del Río',29.2145,-13.4812,'Manrique viewpoint built into the cliff 475 m above the strait.','45 min','Optional']],
+ work:[
+  ['The Square Coworking','Arrecife',28.9608,-13.5514,'€20/day · fast stable Wi-Fi, quiet. Mon–Fri 8–16.'],
+  ['Coworking Digital Lanzarote','Arrecife',28.9768,-13.5713,'€20/day · Chamber of Commerce space, 4K monitors. Mon–Fri 8–16.'],
+  ['Pitaya Coliving','Arrecife (Charco)',28.9626,-13.5467,'Coliving on the Charco · community pass €70/week incl. 24/7 coworking.'],
+  ['Coworking Guru Lanzarote','Teguise (15 min from Famara)',29.0593,-13.5574,'€15/day · 1 Gb symmetrical Wi-Fi, meetups. Mon–Fri 8:30–18.'],
+  ['Calima Surf School & House','Caleta de Famara',29.1171,-13.5646,'Surf school + surf house — the social hub in Famara.']],
+ days:[
+  ['1','Arrive · Arrecife','Thu 10','Bus 22 from the airport (€1.40, ~10 min) or taxi (~€10–16). Walk the Charco, sunset at the castle, work in the evening.',[['Lanzarote Airport','Charco de San Ginés, Arrecife','Charco de San Ginés','45 min','Bus 22 / taxi ~10 min'],['Charco de San Ginés, Arrecife','Castillo de San José, Arrecife','Castillo de San José (MIAC)','1 h','28 min walk','w']]],
+  ['2','South volcanoes · tour','Fri 11 ✔','South Lanzarote Excursion: pickup 8:30, back ~15:30. Lunch not included (~€15–25). Evening: work.',[['Charco de San Ginés, Arrecife','Islote de Hilario, Timanfaya','Timanfaya','1.5 h','Tour bus from Arrecife'],['Islote de Hilario, Timanfaya','Bodega La Geria, Lanzarote','La Geria + lunch','1.5 h','Tour bus'],['Bodega La Geria, Lanzarote','Charco de los Clicos, El Golfo','El Golfo green lagoon','30 min','Tour bus, then home']]],
+  ['3','North caves & Manrique · tour','Sat 12 ✔','North Lanzarote Tour: pickup 8:20, back ~13:00. Afternoon + evening: work.',[['Charco de San Ginés, Arrecife','Ermita de las Nieves, Teguise','Mirador de las Nieves','20 min','Tour bus from Arrecife'],['Ermita de las Nieves, Teguise','Cueva de los Verdes, Lanzarote','Cueva de los Verdes','1 h','Tour bus via Haría'],['Cueva de los Verdes, Lanzarote','Jameos del Agua, Lanzarote','Jameos del Agua','1 h','Tour bus, then home']]],
+  ['4','Manrique, market → Famara','Sun 13','Check out. Taxi hops (Sunday rate). Or the BookingWolf Teguise + Fundación tour (US$31) and taxi to Famara after.',[['Charco de San Ginés, Arrecife','Fundación César Manrique, Tahíche','Fundación César Manrique','1.5 h','Taxi ~€10, 10 min'],['Fundación César Manrique, Tahíche','Plaza de la Constitución, Teguise','Teguise market + lunch','1.5 h','Taxi ~€12, 10 min'],['Plaza de la Constitución, Teguise','Caleta de Famara, Lanzarote','Caleta de Famara · check in','—','Taxi ~€20, 15 min']]],
+  ['5','Famara · work + surf','Mon 14 ✔','Work 8:00–11:00, Calima full-day lesson 11:30–16:00 (€70), sunset on the beach, evening work.',[['Caleta de Famara, Lanzarote','Playa de Famara, Lanzarote','Playa de Famara','Lesson','12 min walk','w']]],
+  ['6','Ferry → Fuerteventura','Tue 15 ✔','Taxi Famara → Playa Blanca port (≈€60–70, ~50 min) or bus 20 + 60 (cheap, ~2.5 h). Then ferry (see sailings below).',[['Caleta de Famara, Lanzarote','Puerto de Playa Blanca, Lanzarote','Playa Blanca port','Check-in 30 min','Taxi ~50 min']]]],
+ tours:[
+  ['South Lanzarote Excursion','Civitatis','US$70','8:30–15:30 · Mon/Wed/Fri/Sun · Timanfaya entry + El Golfo + La Geria tasting','✔ Fri 11 available','https://www.civitatis.com/en/arrecife/south-lanzarote-excursion/',null,1],
+  ['South Lanzarote Tour','BookingWolf','US$74.84','5 h · Timanfaya, lunch in Yaiza, La Geria wine tasting','No Viator equivalent to compare',BW+'/search/activities?dest=Lanzarote',['US$74.84','member rate']],
+  ['Timanfaya + Jameos full day','First Minute Travel','US$94.23','8–9 h · El Golfo, Timanfaya, wine tasting, Jameos (German-language listing)','',BW+'/search/activities?dest=Lanzarote',['US$84.81','save 10% vs Viator']],
+  ['North Lanzarote Tour','Civitatis','US$75','8:20–13:00 · Tue/Wed/Thu/Sat/Sun · Nieves viewpoint, Haría, Cueva, Jameos','✔ Sat 12 available','https://www.civitatis.com/en/arrecife/excursion-north-lanzarote/',null,1],
+  ['Small-group North Tour (8 max)','Lola\'s Excursion','US$139.72','6 h · viewpoint, brunch, white beach, lava pools · 5★ (42)','',BW+'/search/activities?dest=Lanzarote',['US$125.75','save 10% vs Viator']],
+  ['Complete Lanzarote Tour','Civitatis','US$108','8:30–16:45 · Tue/Thu/Sat/Sun · south + north in one long day','✔ Sat 12 available (not Fri)','https://www.civitatis.com/en/arrecife/complete-lanzarote-tour/'],
+  ['Teguise market + Fundación Manrique','Canary Trip Booking','US$34.66','5.5 h · Sundays · fits Day 4 (check pickup)','',BW+'/search/activities?dest=Lanzarote',['US$31.19','save 10% vs Viator']],
+  ['La Graciosa day (bus + ferry)','Líneas Romero','US$43.32','5 h · free time on the car-free island · 4.45★ (94)','',BW+'/search/activities?dest=Lanzarote',['US$39.48','save 8.9% vs Viator']],
+  ['La Corona volcano & Famara cliffs hike','Vimotions','US$61.74','4–5 h guided hike · 5★ (17)','',BW+'/search/activities?dest=Lanzarote',['US$55.57','save 10% vs Viator']],
+  ['Calima full-day surf lesson','Calima Surf','€70','4 h + video analysis · group by level','✔ Mon 14 available 11:30','https://calimasurf.com/school/surf-lessons',null,1],
+  ['Kalufa Surf School (Famara)','Kalufa','US$54.15','2.5 h · small groups · 5★','',BW+'/search/activities?dest=Lanzarote',['US$48.74','save 10% vs Viator']]],
+ move:[
+  ['Taxi (metered)','€3.85 + €1.35/km weekdays; higher Sun/night; +€1.65 airport','Airport→Arrecife €10–16 · Arrecife→Famara ≈€35–40 · Famara→Playa Blanca ≈€60–70'],
+  ['IntercityBus','Airport line 22 €1.40','Line 60 Arrecife→Playa Blanca port hourly ~55 min. Famara line 20 weekdays only.'],
+  ['Uber / Bolt','unreliable','Uber lists reservations but few cars. Don\'t rely on it.']],
+ ferry:{title:'Playa Blanca → Corralejo · Tue 15 Dec (live, Ferryhopper)',rows:[['Líneas Romero','09:30 · 11:15 · 16:30 · 18:30','€20.50'],['Líneas Romero','12:45','€17.00',1],['Fred. Olsen (Buganvilla)','10:15 · 12:15 · 16:00 · 17:45 · 19:30','€20.50'],['Fred. Olsen (Bocayna, faster)','07:10 · 08:30 · 10:00 · 13:30 · 14:55 · 16:30 · 18:00 · 20:00','€33.11'],['Baleària','07:00 → 19:00 every 2 h','€30.90']],note:'25–35 min crossing · check-in closes 30 min before. Cheapest & good timing: Romero 12:45 (€17).',url:'https://www.ferryhopper.com/en/booking/results?itinerary=QLY,QFU&dates=20261215'}},
+{id:'fuerteventura',name:'Fuerteventura',days:'4–6 days',img:'Corralejo Natural Park',tag:'White dunes, a castaway islet and the wildest beach in Spain.',
+ chips:[['Base','Corralejo (+ El Cotillo / Lajares)'],['Vibe','surf, kite, beach'],['Getting around','bus 06/08 + tours']],
+ center:[28.62,-13.95],zoom:9,
+ todo:[['fv-lobos','Lobos permit (free, ≥5 days ahead)','lobospass.com — or buy a ferry ticket with permit included','https://lobospass.com'],['fv-cofete','Cofete jeep tour','Compare options below',''],['fv-bed','Corralejo accommodation','CoCo Surfhouse (coworking coliving) is the social pick',''],['fv-ferry','Ferry onward to Gran Canaria','See onward options','']],
+ places:[
+  ['Corralejo Dunes','Corralejo Natural Park',28.6830,-13.8506,'Saharan-style dune field running straight into turquoise sea — free, 10 min from town.','3–4 h','Bus 06 / taxi'],
+  ['Isla de Lobos','Lobos (island)',28.7422,-13.8271,'Tiny nature-reserve island: lagoon swim at La Concha and a short volcano climb with views of Lanzarote.','4–5 h','Ferry €17'],
+  ['El Cotillo','El Cotillo',28.6856,-14.0109,'Old fishing village with calm turquoise lagoons and big-wave beaches. Best sunsets on the island.','Day / stay','Bus 08'],
+  ['Lajares','Lajares',28.6793,-13.9415,'Inland surf village — cafés, surf shops and the Calderón Hondo crater walk.','Half day','Bus 08'],
+  ['Cofete','Cofete',28.1132,-14.3799,'14 km of empty beach under jagged mountains, plus the mysterious Villa Winter. Wildest spot in the Canaries.','Tour','Jeep tour'],
+  ['Corralejo old harbour','Corralejo',28.7403,-13.8608,'Where you land: harbour promenade, bars, ferries to Lobos.','Evening','Walk']],
+ work:[['Cofete Coworking','Corralejo centre',28.7403,-13.8688,'€7/day (+VAT) · €35/week · fast Wi-Fi, private call room.'],['CoCo Surfhouse','Corralejo',28.7276,-13.8657,'Coworking coliving surf house · pool, rooftop desks, very social.'],['Mana Café','Lajares',28.6880,-13.9320,'Surf-crowd café, good coffee — fine for a few laptop hours.']],
+ days:[
+  ['1','Land in Corralejo','','Walk the harbour and old town; sunset on the beach; evening work.',[['Puerto de Corralejo, Fuerteventura','Corralejo, Fuerteventura','Corralejo old town','Evening','Walk from ferry','w']]],
+  ['2','Corralejo dunes','','Bus 06 towards Puerto del Rosario (get off at the dunes) or taxi ~10 min.',[['Corralejo, Fuerteventura','Parque Natural de Corralejo','Corralejo Dunes','3–4 h','Bus 06 / taxi']]],
+  ['3','Isla de Lobos','Permit ≥5 days ahead','Ferry or speedboat (from ~€17 return). Volcano walk + swim at La Concha.',[['Puerto de Corralejo, Fuerteventura','Isla de Lobos','Isla de Lobos','4–5 h','Boat 15–20 min']]],
+  ['4','El Cotillo & Lajares','','Bus 08. Consider moving here for 2–3 nights if the surf vibe clicks.',[['Corralejo, Fuerteventura','El Cotillo, Fuerteventura','El Cotillo','Day','Bus 08 ~30 min']]],
+  ['5','Cofete · tour','','Full morning jeep tour (5–8 h); back for evening work.',[['Corralejo, Fuerteventura','Playa de Cofete','Cofete','Tour','Jeep']]]],
+ tours:[
+  ['Lobos ferry (permit separate)','Naviera Nortour / Isla de Lobos','€17 return','Sailings ~9:45–16:30 · 15–20 min','Permit free at lobospass.com','https://www.ferryhopper.com/en/ferries/spain/isla-de-lobos',null,1],
+  ['SpeedBoat shuttle to Lobos','Tour2b','US$18.41','3 h · 4.7★ (10)','',BW+'/activity/lobos-island-speedboat-transfers-return-ticket-bfac9614623045c6',['US$17.13','save 7% vs Viator']],
+  ['Lobos snorkel tour','Get Wet Snorkeling','US$56.32','3 h · snorkel in the marine reserve','',BW+'/activity/get-wet-snorkeling-tour-to-isla-de-lobos-from-corralejo-15b7cffffe584c13',['US$50.69','save 10% vs Viator']],
+  ['Lobos catamaran','various','from €75','Half day · lunch + snorkel + permit included','','https://www.picuco.com/en-es/attractions/lobos-island'],
+  ['Cofete & Jandía jeep tour','Tour2b','US$92.06','5.5 h · 3.7★ (39)','',BW+'/activity/jeep-tour-in-the-south-of-fuerteventura-natural-park-of-jandia-and-cofete-bd7a1318dfef4665',['US$80.09','save 13% vs Viator'],1],
+  ['Cofete & Punta Jandía jeep safari','Discovery Jeep Safari','€85','5 h · 8:45 · 9.2/10 · Villa Winter, lighthouse','','https://www.expedia.ie/things-to-do/jeep-safari-cotillo-route-on-fuerteventura.a4570342.activity-details'],
+  ['Cofete 4x4 from the north','TUI','~US$106','8 h · swim stops','','https://www.expedia.com/things-to-do/cofete-4x4-safari-tour.a49309508.activity-details']],
+ move:[['Bus 06','~€3.40','Corralejo ↔ Puerto del Rosario (capital & overnight ferry), ~40 min'],['Bus 08','low','Corralejo ↔ Lajares ↔ El Cotillo'],['Bus 01','~€10','Puerto del Rosario ↔ Morro Jable (south ferry), ~2 h']],
+ onward:[['Overnight ferry PdR → Las Palmas','Naviera Armas','from ~€50','~6 h overnight · bus 06 to port · saves a night','https://www.ferryhopper.com/en/ferry-routes/direct/fuerteventura-gran-canaria',1],['Fast ferry Morro Jable → Las Palmas','Fred. Olsen','from ~€30–60','2 h + ~3 h bus from Corralejo','https://www.ferryhopper.com/en/ferry-routes/direct/fuerteventura-gran-canaria'],['Fly FUE → LPA','Binter','from ~€40','~40 min + airport transfers','https://www.bintercanarias.com']]},
+{id:'grancanaria',name:'Gran Canaria',days:'4–7 days',img:'Roque Nublo',tag:'A real city on a surf beach, with a cloud-forest and canyon interior an hour away.',
+ chips:[['Base','Las Palmas (Las Canteras)'],['Vibe','city, surf, nomad hub'],['Getting around','Global buses + tours']],
+ center:[28.05,-15.55],zoom:10,
+ todo:[['gc-bed','Las Palmas accommodation','Near Las Canteras / Guanarteme',''],['gc-tour','Island interior tour','Compare options below',''],['gc-ferry','Ferry to Tenerife','Fred. Olsen + free Ferry Bus — reserve the bus seat','']],
+ places:[
+  ['Las Canteras','Las Canteras',28.1429,-15.4337,'3 km city beach behind a reef — surf the south end, swim the calm north. Europe\'s best urban beach.','Daily','Walk'],
+  ['Vegueta','Vegueta',28.1027,-15.4140,'Cobbled colonial quarter where Columbus stopped; tapas on Calle Mendizábal on Thursday nights.','2–3 h','Bus ~15 min'],
+  ['Roque Nublo','Roque Nublo',27.9683,-15.6108,'80 m basalt monolith on the island\'s summit plateau — views to Teide on clear days.','Tour','Tour'],
+  ['Teror','Teror',28.0593,-15.5479,'Prettiest balconied town on the island and its spiritual centre.','1–2 h','Global bus'],
+  ['Agaete','Agaete',28.0992,-15.7121,'Fishing port with natural pools, fresh fish and the Tenerife ferry.','Day','Global bus ~1 h']],
+ work:[['Soppa de Azul','Las Palmas (1 min from Las Canteras)',28.1497,-15.4301,'~€20/day · art-gallery coworking, phone booths, 24/7 option · 4.9★'],['White Forest','Guanarteme',28.1289,-15.4452,'€20/day, €80/week · 24/7 · weekly community breakfast · 5★']],
+ days:[
+  ['1','Las Palmas · beach & old town','','Las Canteras by day, Vegueta at sunset.',[['Parque de Santa Catalina, Las Palmas','Playa de Las Canteras, Las Palmas','Las Canteras','Day','Walk','w'],['Playa de Las Canteras, Las Palmas','Vegueta, Las Palmas de Gran Canaria','Vegueta','2–3 h','Bus / taxi ~15 min']]],
+  ['2','Mountains · tour','','Roque Nublo, Teror, Tejeda by tour (no car needed).',[['Las Palmas de Gran Canaria','Roque Nublo, Gran Canaria','Roque Nublo','Tour','Tour bus']]],
+  ['3','Agaete & north coast','','Global bus; natural pools and a fish lunch.',[['Las Palmas de Gran Canaria','Puerto de las Nieves, Agaete','Agaete','Day','Global bus ~1 h']]]],
+ tours:[
+  ['Full-day Tour: Gran Canaria in one day','Tour2b','US$49.28','8 h · Mogán, west coast, interior','',BW+'/activity/gran-canaria-circular-route-full-day-tour-d8edc0dbe2c64c06',['US$45.39','save 7.9% vs Viator'],1],
+  ['Gran Canaria Treasures Tour','Tour2b','US$59.57','7.5 h · Guayadeque valley caves & more · 4.25★','',BW+'/activity/treasures-of-gran-canaria-full-day-tour-238bfd2a3f684709',['US$53.61','save 10% vs Viator']],
+  ['Gran Canaria Highlights','Low Cost Tours','~US$50','8 h, 08:00 · Teror, Roque Nublo, Tejeda, Fataga','','https://www.expedia.com/es/things-to-do/recorrido-de-dia-completo-en-autobus-por-lo-mas-destacado-de-gran-canaria.a4551133.detalles-actividades'],
+  ['Grand Island Tour','First Minute Travel','~US$52','8 h, 09:00 · north & east, Agaete lunch','','https://www.expedia.com/things-to-do/gran-canaria-grand-island-tour.a5047014.activity-details'],
+  ['Volcano heart eco tour','BookingWolf','US$152.59','9 h · Bandama caldera, small group','',BW+'/search/activities?dest=Gran%20Canaria',['US$152.59','member rate']]],
+ move:[['Global buses','a few €','Las Palmas ↔ Teror, Arucas, Agaete, Maspalomas'],['Taxi','metered','City hops ~€6–10']],
+ onward:[['Fred. Olsen Agaete → Santa Cruz','Fred. Olsen','from ~€48','1h20 + FREE Ferry Bus from Parque Santa Catalina','https://www.fredolsen.es/en/fast-ferry-tenerife-gran-canaria',1],['Armas Las Palmas → Santa Cruz','Naviera Armas','from ~€45','1h40 · leaves from the city port','https://www.ferryhopper.com/en/ferry-routes/direct/agaete-tenerife'],['Fly LPA → TFN','Binter','~€45–60','~30 min + airports','https://www.bintercanarias.com']]},
+{id:'tenerife',name:'Tenerife',days:'5–7 days',img:'Teide National Park',tag:'Spain\'s highest peak, cloud forests and a UNESCO university town.',
+ chips:[['Base','La Laguna (or Puerto de la Cruz)'],['Vibe','mountains, culture, students'],['Getting around','tram/bus + tours']],
+ center:[28.38,-16.45],zoom:10,
+ todo:[['tf-teide','Teide tour (+ cable car)','Book early; summit permit separate & sells out',''],['tf-bed','La Laguna accommodation','Old town / tram line','']],
+ places:[
+  ['Teide','Teide National Park',28.2545,-16.6258,'3,718 m volcano above a lunar caldera — cable car to 3,555 m. Tenerife\'s icon.','Tour','Tour'],
+  ['La Laguna','San Cristóbal de La Laguna',28.4889,-16.3170,'UNESCO colonial grid of pastel streets, students and bars — the island\'s most authentic base.','Base','Tram'],
+  ['Anaga','Anaga Rural Park',28.5303,-16.2805,'Ancient laurel cloud forest and ridge hikes, 20 min above La Laguna.','Half day','Bus / tour'],
+  ['La Orotava','La Orotava',28.3915,-16.5226,'Steep streets of carved wooden balconies and gardens.','2–3 h','Bus'],
+  ['Puerto de la Cruz','Puerto de la Cruz',28.4188,-16.5443,'North-coast town with Manrique\'s Lago Martiánez seawater pools (€7).','Afternoon','Bus']],
+ work:[['Coworking Nomad','Santa Cruz centre',28.4705,-16.2508,'€16/day · 9–21h · first coworking in Santa Cruz · 4.9★'],['Santa Cruz day passes','17 spaces within 5 km',28.4680,-16.2550,'Median day pass ~€22 (Workin.space)']],
+ days:[
+  ['1','Santa Cruz → La Laguna','','Tram from the port; evening in the old town.',[['Puerto de Santa Cruz de Tenerife','San Cristóbal de La Laguna, Tenerife','La Laguna','Evening','Tram ~35 min']]],
+  ['2','Teide · tour','Wed/Sat from La Laguna','Cable car tour (from €87) or without cable car.',[['San Cristóbal de La Laguna, Tenerife','Teleférico del Teide, Tenerife','Teide','~7 h','Tour bus']]],
+  ['3','Anaga cloud forest','','Bus to Cruz del Carmen + hike, or guided tour.',[['San Cristóbal de La Laguna, Tenerife','Mirador Cruz del Carmen, Tenerife','Anaga','Half day','Bus / tour']]],
+  ['4','La Orotava & Puerto de la Cruz','','Old balconies, then seawater pools.',[['San Cristóbal de La Laguna, Tenerife','La Orotava, Tenerife','La Orotava','2–3 h','Bus ~45 min'],['La Orotava, Tenerife','Lago Martiánez, Puerto de la Cruz','Puerto de la Cruz','Afternoon','Bus ~15 min']]]],
+ tours:[
+  ['Teide tour + cable car','Volcano Teide (official)','from €87','~7 h · from Santa Cruz/La Laguna Wed & Sat; Puerto de la Cruz daily · cable car refunded (€41) if wind','','https://www.volcanoteide.com/en/volcano_teide/teide_cable_car/half_day_teide_tour_with_cable_car',null,1],
+  ['La Laguna & Teide panorama','BookingWolf','US$129.24','8 h full day','',BW+'/activity/tenerife-la-laguna-teide-peak-full-day-panorama-tour-214f623c3dd34579',['US$129.24','member rate']],
+  ['Teide sunset + cable car + picnic','BookingWolf','US$171.22','8 h · sunset & stargazing','',BW+'/activity/sunset-tour-with-cable-car-and-picnic-at-mount-teide-26206e4d2b1e4d73',['US$171.22','member rate']],
+  ['Teide summit hike + cable car','BookingWolf','US$199.49','6 h · includes summit trail','',BW+'/activity/mount-teide-hiking-tour-with-cable-car-and-summit-hike-af76099979604962',['US$199.49','member rate']]],
+ move:[['Tram','~€1.35','Santa Cruz ↔ La Laguna'],['TITSA buses','a few €','La Laguna ↔ Anaga, La Orotava, Puerto de la Cruz']],
+ onward:[]}
+];
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('lc-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('lc-v1',JSON.stringify(store))}catch(e){};prog()};
+const gdir=(a,b,w)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+(w?'walking':'driving');
+const gemb=(a,b,w)=>'https://maps.google.com/maps?saddr='+encodeURIComponent(a)+'&daddr='+encodeURIComponent(b)+(w?'&dirflg=w':'')+'&output=embed';
+const gq=(n,la,lo)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n)+'&query_place_id=';
+const gll=(la,lo)=>'https://www.google.com/maps/search/?api=1&query='+la+','+lo;
+// photos from Wikipedia (cached)
+let pc={};try{pc=JSON.parse(localStorage.getItem('lc-img')||'{}')}catch(e){}
+const pending={};
+function photo(q){
+ if(pc[q]!==undefined)return Promise.resolve(pc[q]);
+ if(pending[q])return pending[q];
+ const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=800';
+ return pending[q]=fetch(u).then(r=>r.json()).then(j=>{const p=j.query&&Object.values(j.query.pages)[0];const s=p&&p.thumbnail?p.thumbnail.source:'';pc[q]=s;try{localStorage.setItem('lc-img',JSON.stringify(pc))}catch(e){};return s}).catch(()=>'');
+}
+function bg(el,q){photo(q).then(s=>{if(s)el.style.backgroundImage='url("'+s+'")'})}
+// ---------- render ----------
+$('#route').innerHTML=D.map((d,i)=>(i?'<span>→</span>':'')+'<a href="#'+d.id+'">'+esc(d.name)+'</a>').join('');
+$('#nav').innerHTML=D.map(d=>'<a href="#'+d.id+'" data-id="'+d.id+'">'+esc(d.name)+'</a>').join('');
+bg($('#hero'),'Timanfaya National Park');
+const tick=(id,txt,sub,url)=>'<label><input type="checkbox" data-k="'+id+'"'+(store[id]?' checked':'')+'><span>'+esc(txt)+(sub?'<small>'+esc(sub)+(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener">open ↗</a>':'')+'</small>':'')+'</span></label>';
+$('#app').innerHTML=D.map(d=>{
+ let h='<section class="isl" id="'+d.id+'">';
+ h+='<div class="banner" data-img="'+esc(d.img)+'"><div class="t"><div class="n">'+esc(d.days)+'</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.tag)+'</p></div></div>';
+ h+='<div class="chips">'+d.chips.map(c=>'<span class="chip">'+esc(c[0])+': <b>'+esc(c[1])+'</b></span>').join('')+'</div>';
+ h+='<div class="sec"><h3>To book</h3><p class="sub">Tick when done — saved on this phone.</p><div class="card todo">'+d.todo.map(t=>tick(t[0],t[1],t[2],t[3])).join('')+'</div></div>';
+ h+='<div class="sec"><h3>Map</h3><p class="sub">🟠 sights · 🔵 work spots. Tap a pin for photo + directions.</p><div class="mapw" id="mw-'+d.id+'"><div class="mapctl"><button data-l="s">🟠 Sights</button><button data-l="w">🔵 Work</button><button class="ex">⤢ Expand</button></div><div class="map" id="map-'+d.id+'"></div></div></div>';
+ h+='<div class="sec"><h3>Why go</h3><p class="sub">Swipe →</p><div class="rail">'+d.places.map(p=>'<article class="card pc"><div class="img" data-img="'+esc(p[1])+'"><span class="tag">'+esc(p[5])+'</span></div><div class="bd"><h4>'+esc(p[0])+'</h4><p>'+esc(p[4])+'</p><div class="ft"><span>'+esc(p[6])+'</span><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Map ↗</a></div></div></article>').join('')+'</div></div>';
+ h+='<div class="sec"><h3>Day by day</h3><p class="sub">Suggested order — stretch or skip as you like.</p>'+d.days.map((y,i)=>{
+   const k=d.id+'-d'+i;
+   return '<details class="card day" data-k="'+k+'"><summary><span class="dn">'+esc(y[0])+'</span><span class="dh"><b>'+esc(y[1])+'</b><small>'+esc(y[2]||'Flexible')+(store[k]?' · ✓ done':'')+'</small></span><span class="chev">▾</span></summary><div class="db"><p>'+esc(y[3])+'</p>'+y[4].map(l=>'<div class="leg"><div class="lh"><b>'+esc(l[2])+'</b><span>'+esc(l[3])+'</span></div><small>'+esc(l[4])+' · <a href="'+gdir(l[0],l[1],l[5])+'" target="_blank" rel="noopener">Navigate ↗</a></small><iframe loading="lazy" data-src="'+esc(gemb(l[0],l[1],l[5]))+'"></iframe></div>').join('')+'<label class="done"><input type="checkbox" data-k="'+k+'"'+(store[k]?' checked':'')+'> Mark day done</label></div></details>'}).join('')+'</div>';
+ h+='<div class="sec"><h3>Tours compared</h3><p class="sub">🟣 = on BookingWolf, member rate vs Viator. Outlined = my pick.</p><div class="tours">'+d.tours.map(t=>'<div class="card tour'+(t[7]?' best':'')+'">'+(t[7]?'<span class="flag">Pick</span>':'')+'<div class="hd"><h4>'+esc(t[0])+'<br><small style="font:500 12.5px Inter;color:var(--mute)">'+esc(t[1])+'</small></h4><span class="pr">'+esc(t[2])+'</span></div><p>'+esc(t[3])+'</p>'+(t[4]?'<p><span class="pill g">'+esc(t[4])+'</span></p>':'')+(t[6]?'<div class="bw">🟣 BookingWolf <i>'+esc(t[6][0])+'</i> · '+esc(t[6][1])+'</div>':'')+'<div class="lk"><a class="btn'+(t[6]?' bwb':'')+'" href="'+esc(t[5])+'" target="_blank" rel="noopener">'+(t[6]?'View on BookingWolf':'Book / details')+' ↗</a></div></div>').join('')+'</div></div>';
+ h+='<div class="sec"><h3>Getting around</h3><div class="card rows">'+d.move.map(m=>'<div class="row"><div><b>'+esc(m[0])+'</b><small>'+esc(m[2])+'</small></div><div class="v">'+esc(m[1])+'</div></div>').join('')+'</div></div>';
+ h+='<div class="sec"><h3>Work setup</h3><p class="sub">Also shown as 🔵 on the map.</p><div class="card rows">'+d.work.map(w=>'<div class="row"><div><b>'+esc(w[0])+'</b><small>'+esc(w[4])+'</small></div><div class="v"><a href="'+gll(w[2],w[3])+'" target="_blank" rel="noopener" style="color:var(--sea);text-decoration:none">'+esc(w[1])+' ↗</a></div></div>').join('')+'</div></div>';
+ if(d.ferry)h+='<div class="sec"><h3>Ferry sailings</h3><p class="sub">'+esc(d.ferry.title)+'</p><div class="card ferry"><table>'+d.ferry.rows.map(r=>'<tr'+(r[3]?' class="cheap"':'')+'><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table><p style="font-size:13px;color:var(--mute);margin:8px 0 4px">'+esc(d.ferry.note)+' <a href="'+esc(d.ferry.url)+'" target="_blank" rel="noopener" style="color:var(--sea)">Book ↗</a></p></div></div>';
+ if(d.onward&&d.onward.length)h+='<div class="sec"><h3>Onward</h3><div class="tours">'+d.onward.map(o=>'<div class="card tour'+(o[5]?' best':'')+'">'+(o[5]?'<span class="flag">Pick</span>':'')+'<div class="hd"><h4>'+esc(o[0])+'<br><small style="font:500 12.5px Inter;color:var(--mute)">'+esc(o[1])+'</small></h4><span class="pr">'+esc(o[2])+'</span></div><p>'+esc(o[3])+'</p><div class="lk"><a class="btn alt" href="'+esc(o[4])+'" target="_blank" rel="noopener">Times & prices ↗</a></div></div>').join('')+'</div><p class="sub" style="margin-top:8px">Send me your date and I\'ll pull live sailings like the Lanzarote one.</p></div>';
+ return h+'</section>';
+}).join('');
+document.querySelectorAll('[data-img]').forEach(el=>bg(el,el.dataset.img));
+// checkboxes
+const allKeys=()=>[...document.querySelectorAll('.todo input')].map(i=>i.dataset.k);
+function prog(){const ks=allKeys(),n=ks.filter(k=>store[k]).length;$('#pbar').style.width=(ks.length?n/ks.length*100:0)+'%';$('#ptxt').textContent=n+' of '+ks.length+' booked'}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;store[k]=e.target.checked;save()});
+prog();
+// lazy iframes on open
+document.querySelectorAll('details.day').forEach(dt=>dt.addEventListener('toggle',()=>{if(dt.open)dt.querySelectorAll('iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src')})}));
+// maps
+const maps={};
+function pin(c){return L.divIcon({className:'',html:'<div class="dot" style="background:'+c+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
+function initMap(d){
+ if(maps[d.id]||!window.L)return;
+ const m=L.map('map-'+d.id,{scrollWheelZoom:false,zoomControl:true}).setView(d.center,d.zoom);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+ const s=L.layerGroup().addTo(m),w=L.layerGroup().addTo(m);
+ d.places.forEach(p=>{const mk=L.marker([p[2],p[3]],{icon:pin('#ff5a36')}).addTo(s);mk.bindPopup('<div class="pop"><img alt=""><div><b>'+esc(p[0])+'</b>'+esc(p[4])+'<br><span style="color:#5d6b72">'+esc(p[5])+' · '+esc(p[6])+'</span><br><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Directions ↗</a></div></div>');mk.on('popupopen',e=>{const img=e.popup.getElement().querySelector('img');photo(p[1]).then(u=>{if(u)img.src=u;else img.remove()})})});
+ d.work.forEach(p=>L.marker([p[2],p[3]],{icon:pin('#1e88e5')}).addTo(w).bindPopup('<div class="pop"><div><b>'+esc(p[0])+'</b>'+esc(p[4])+'<br><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Directions ↗</a></div></div>'));
+ maps[d.id]=m;
+ const box=$('#mw-'+d.id);
+ box.querySelector('[data-l=s]').onclick=e=>{m.hasLayer(s)?m.removeLayer(s):m.addLayer(s);e.target.classList.toggle('off')};
+ box.querySelector('[data-l=w]').onclick=e=>{m.hasLayer(w)?m.removeLayer(w):m.addLayer(w);e.target.classList.toggle('off')};
+ box.querySelector('.ex').onclick=e=>{box.classList.toggle('full');e.target.textContent=box.classList.contains('full')?'✕ Close':'⤢ Expand';m.scrollWheelZoom[box.classList.contains('full')?'enable':'disable']();setTimeout(()=>m.invalidateSize(),60)};
+}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id.replace('map-','');initMap(D.find(x=>x.id===id))}}),{rootMargin:'200px'});
+D.forEach(d=>io.observe(document.getElementById('map-'+d.id)));
+// active nav
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('nav.top a').forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+D.forEach(d=>navObs.observe(document.getElementById(d.id)));
+}
+</script>
+</body>
+</html>
