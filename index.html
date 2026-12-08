@@ -328,7 +328,7 @@ const maps={};
 function pin(c){return L.divIcon({className:'',html:'<div class="dot" style="background:'+c+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
 function initMap(d){
  if(maps[d.id]||!window.L)return;
- const m=L.map('map-'+d.id,{scrollWheelZoom:false,zoomControl:true}).setView(d.center,d.zoom);
+ const m=L.map('map-'+d.id,{scrollWheelZoom:false,zoomControl:false}).setView(d.center,d.zoom);L.control.zoom({position:'bottomright'}).addTo(m);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
  const s=L.layerGroup().addTo(m),w=L.layerGroup().addTo(m);
  d.places.forEach(p=>{const mk=L.marker([p[2],p[3]],{icon:pin('#ff5a36')}).addTo(s);mk.bindPopup('<div class="pop"><img alt=""><div><b>'+esc(p[0])+'</b>'+esc(p[4])+'<br><span style="color:#5d6b72">'+esc(p[5])+' · '+esc(p[6])+'</span><br><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Directions ↗</a></div></div>');mk.on('popupopen',e=>{const img=e.popup.getElement().querySelector('img');photo(p[1]).then(u=>{if(u)img.src=u;else img.remove()})})});
