@@ -147,7 +147,7 @@ details.day>summary::-webkit-details-marker{display:none}
 {
 const BW='https://bookingwolf.com';
 const D=[
-{id:'lanzarote',name:'Lanzarote',days:'Days 1–6',img:'Timanfaya National Park',tag:'Fire mountains, black vineyards and César Manrique\'s lava-cave architecture.',
+{id:'lanzarote',name:'Lanzarote',span:'Days 1–6',img:'Timanfaya National Park',tag:'Fire mountains, black vineyards and César Manrique\'s lava-cave architecture.',
  chips:[['Base','Arrecife 3 nights → Caleta de Famara 2'],['Vibe','volcanic, artsy, surf'],['Getting around','tours + taxi']],
  center:[29.06,-13.62],zoom:10,
  todo:[
@@ -199,7 +199,7 @@ const D=[
   ['IntercityBus','Airport line 22 €1.40','Line 60 Arrecife→Playa Blanca port hourly ~55 min. Famara line 20 weekdays only.'],
   ['Uber / Bolt','unreliable','Uber lists reservations but few cars. Don\'t rely on it.']],
  ferry:{title:'Playa Blanca → Corralejo · Tue 15 Dec (live, Ferryhopper)',rows:[['Líneas Romero','09:30 · 11:15 · 16:30 · 18:30','€20.50'],['Líneas Romero','12:45','€17.00',1],['Fred. Olsen (Buganvilla)','10:15 · 12:15 · 16:00 · 17:45 · 19:30','€20.50'],['Fred. Olsen (Bocayna, faster)','07:10 · 08:30 · 10:00 · 13:30 · 14:55 · 16:30 · 18:00 · 20:00','€33.11'],['Baleària','07:00 → 19:00 every 2 h','€30.90']],note:'25–35 min crossing · check-in closes 30 min before. Cheapest & good timing: Romero 12:45 (€17).',url:'https://www.ferryhopper.com/en/booking/results?itinerary=QLY,QFU&dates=20261215'}},
-{id:'fuerteventura',name:'Fuerteventura',days:'4–6 days',img:'Corralejo Natural Park',tag:'White dunes, a castaway islet and the wildest beach in Spain.',
+{id:'fuerteventura',name:'Fuerteventura',span:'4–6 days',img:'Corralejo Natural Park',tag:'White dunes, a castaway islet and the wildest beach in Spain.',
  chips:[['Base','Corralejo (+ El Cotillo / Lajares)'],['Vibe','surf, kite, beach'],['Getting around','bus 06/08 + tours']],
  center:[28.62,-13.95],zoom:9,
  todo:[['fv-lobos','Lobos permit (free, ≥5 days ahead)','lobospass.com — or buy a ferry ticket with permit included','https://lobospass.com'],['fv-cofete','Cofete jeep tour','Compare options below',''],['fv-bed','Corralejo accommodation','CoCo Surfhouse (coworking coliving) is the social pick',''],['fv-ferry','Ferry onward to Gran Canaria','See onward options','']],
@@ -227,7 +227,7 @@ const D=[
   ['Cofete 4x4 from the north','TUI','~US$106','8 h · swim stops','','https://www.expedia.com/things-to-do/cofete-4x4-safari-tour.a49309508.activity-details']],
  move:[['Bus 06','~€3.40','Corralejo ↔ Puerto del Rosario (capital & overnight ferry), ~40 min'],['Bus 08','low','Corralejo ↔ Lajares ↔ El Cotillo'],['Bus 01','~€10','Puerto del Rosario ↔ Morro Jable (south ferry), ~2 h']],
  onward:[['Overnight ferry PdR → Las Palmas','Naviera Armas','from ~€50','~6 h overnight · bus 06 to port · saves a night','https://www.ferryhopper.com/en/ferry-routes/direct/fuerteventura-gran-canaria',1],['Fast ferry Morro Jable → Las Palmas','Fred. Olsen','from ~€30–60','2 h + ~3 h bus from Corralejo','https://www.ferryhopper.com/en/ferry-routes/direct/fuerteventura-gran-canaria'],['Fly FUE → LPA','Binter','from ~€40','~40 min + airport transfers','https://www.bintercanarias.com']]},
-{id:'grancanaria',name:'Gran Canaria',days:'4–7 days',img:'Roque Nublo',tag:'A real city on a surf beach, with a cloud-forest and canyon interior an hour away.',
+{id:'grancanaria',name:'Gran Canaria',span:'4–7 days',img:'Roque Nublo',tag:'A real city on a surf beach, with a cloud-forest and canyon interior an hour away.',
  chips:[['Base','Las Palmas (Las Canteras)'],['Vibe','city, surf, nomad hub'],['Getting around','Global buses + tours']],
  center:[28.05,-15.55],zoom:10,
  todo:[['gc-bed','Las Palmas accommodation','Near Las Canteras / Guanarteme',''],['gc-tour','Island interior tour','Compare options below',''],['gc-ferry','Ferry to Tenerife','Fred. Olsen + free Ferry Bus — reserve the bus seat','']],
@@ -250,7 +250,7 @@ const D=[
   ['Volcano heart eco tour','BookingWolf','US$152.59','9 h · Bandama caldera, small group','',BW+'/search/activities?dest=Gran%20Canaria',['US$152.59','member rate']]],
  move:[['Global buses','a few €','Las Palmas ↔ Teror, Arucas, Agaete, Maspalomas'],['Taxi','metered','City hops ~€6–10']],
  onward:[['Fred. Olsen Agaete → Santa Cruz','Fred. Olsen','from ~€48','1h20 + FREE Ferry Bus from Parque Santa Catalina','https://www.fredolsen.es/en/fast-ferry-tenerife-gran-canaria',1],['Armas Las Palmas → Santa Cruz','Naviera Armas','from ~€45','1h40 · leaves from the city port','https://www.ferryhopper.com/en/ferry-routes/direct/agaete-tenerife'],['Fly LPA → TFN','Binter','~€45–60','~30 min + airports','https://www.bintercanarias.com']]},
-{id:'tenerife',name:'Tenerife',days:'5–7 days',img:'Teide National Park',tag:'Spain\'s highest peak, cloud forests and a UNESCO university town.',
+{id:'tenerife',name:'Tenerife',span:'5–7 days',img:'Teide National Park',tag:'Spain\'s highest peak, cloud forests and a UNESCO university town.',
  chips:[['Base','La Laguna (or Puerto de la Cruz)'],['Vibe','mountains, culture, students'],['Getting around','tram/bus + tours']],
  center:[28.38,-16.45],zoom:10,
  todo:[['tf-teide','Teide tour (+ cable car)','Book early; summit permit separate & sells out',''],['tf-bed','La Laguna accommodation','Old town / tram line','']],
@@ -300,7 +300,7 @@ bg($('#hero'),'Timanfaya National Park');
 const tick=(id,txt,sub,url)=>'<label><input type="checkbox" data-k="'+id+'"'+(store[id]?' checked':'')+'><span>'+esc(txt)+(sub?'<small>'+esc(sub)+(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener">open ↗</a>':'')+'</small>':'')+'</span></label>';
 $('#app').innerHTML=D.map(d=>{
  let h='<section class="isl" id="'+d.id+'">';
- h+='<div class="banner" data-img="'+esc(d.img)+'"><div class="t"><div class="n">'+esc(d.days)+'</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.tag)+'</p></div></div>';
+ h+='<div class="banner" data-img="'+esc(d.img)+'"><div class="t"><div class="n">'+esc(d.span)+'</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.tag)+'</p></div></div>';
  h+='<div class="chips">'+d.chips.map(c=>'<span class="chip">'+esc(c[0])+': <b>'+esc(c[1])+'</b></span>').join('')+'</div>';
  h+='<div class="sec"><h3>To book</h3><p class="sub">Tick when done — saved on this phone.</p><div class="card todo">'+d.todo.map(t=>tick(t[0],t[1],t[2],t[3])).join('')+'</div></div>';
  h+='<div class="sec"><h3>Map</h3><p class="sub">🟠 sights · 🔵 work spots. Tap a pin for photo + directions.</p><div class="mapw" id="mw-'+d.id+'"><div class="mapctl"><button data-l="s">🟠 Sights</button><button data-l="w">🔵 Work</button><button class="ex">⤢ Expand</button></div><div class="map" id="map-'+d.id+'"></div></div></div>';
@@ -329,7 +329,7 @@ function pin(c){return L.divIcon({className:'',html:'<div class="dot" style="bac
 function initMap(d){
  if(maps[d.id]||!window.L)return;
  const m=L.map('map-'+d.id,{scrollWheelZoom:false,zoomControl:true}).setView(d.center,d.zoom);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
  const s=L.layerGroup().addTo(m),w=L.layerGroup().addTo(m);
  d.places.forEach(p=>{const mk=L.marker([p[2],p[3]],{icon:pin('#ff5a36')}).addTo(s);mk.bindPopup('<div class="pop"><img alt=""><div><b>'+esc(p[0])+'</b>'+esc(p[4])+'<br><span style="color:#5d6b72">'+esc(p[5])+' · '+esc(p[6])+'</span><br><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Directions ↗</a></div></div>');mk.on('popupopen',e=>{const img=e.popup.getElement().querySelector('img');photo(p[1]).then(u=>{if(u)img.src=u;else img.remove()})})});
  d.work.forEach(p=>L.marker([p[2],p[3]],{icon:pin('#1e88e5')}).addTo(w).bindPopup('<div class="pop"><div><b>'+esc(p[0])+'</b>'+esc(p[4])+'<br><a href="'+gll(p[2],p[3])+'" target="_blank" rel="noopener">Directions ↗</a></div></div>'));
